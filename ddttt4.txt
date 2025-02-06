@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DzExams - منصة الامتحانات والمواد الدراسية</title>
+  <style>
+    /* إعادة تعيين بعض الأنماط الافتراضية */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      background-color: #f4f4f4;
+      color: #333;
+    }
+    header {
+      background: #0056b3;
+      color: #fff;
+      padding: 1rem;
+      text-align: center;
+    }
+    header h1 {
+      margin-bottom: 0.3rem;
+    }
+    nav {
+      background: #003d80;
+      padding: 0.5rem;
+      text-align: center;
+    }
+    nav a {
+      color: #fff;
+      margin: 0 0.5rem;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 1rem auto;
+      padding: 1rem;
+      background: #fff;
+      border-radius: 4px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .search-bar {
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    .search-bar input[type="text"] {
+      padding: 0.5rem;
+      width: 60%;
+      max-width: 400px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    .exams-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+    .exam-item {
+      background: #fafafa;
+      padding: 1rem;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      transition: box-shadow 0.3s;
+    }
+    .exam-item:hover {
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+    .exam-title {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      color: #0056b3;
+    }
+    .exam-description {
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+    .download-btn {
+      display: inline-block;
+      background: #28a745;
+      color: #fff;
+      padding: 0.5rem 1rem;
+      text-decoration: none;
+      border-radius: 4px;
+      transition: background 0.3s;
+    }
+    .download-btn:hover {
+      background: #218838;
+    }
+    footer {
+      background: #0056b3;
+      color: #fff;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>DzExams</h1>
+    <p>منصة الامتحانات والمواد الدراسية</p>
+  </header>
+
+  <nav>
+    <a href="#">الرئيسية</a>
+    <a href="#">عن الموقع</a>
+    <a href="#">تواصل معنا</a>
+  </nav>
+
+  <div class="container">
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="ابحث عن الامتحان أو المادة...">
+    </div>
+
+    <div class="exams-list" id="examsList">
+      <!-- مثال لعناصر الامتحانات -->
+      <div class="exam-item" data-title="رياضيات - السنة الأولى">
+        <h2 class="exam-title">رياضيات - السنة الأولى</h2>
+        <p class="exam-description">امتحان الرياضيات للسنة الأولى مع شرح الحلول.</p>
+        <a class="download-btn" href="#" download>تحميل الامتحان</a>
+      </div>
+      <div class="exam-item" data-title="فيزياء - السنة الثانية">
+        <h2 class="exam-title">فيزياء - السنة الثانية</h2>
+        <p class="exam-description">امتحان الفيزياء للسنة الثانية مع ملف PDF مفصل.</p>
+        <a class="download-btn" href="#" download>تحميل الامتحان</a>
+      </div>
+      <div class="exam-item" data-title="كيمياء - السنة الثالثة">
+        <h2 class="exam-title">كيمياء - السنة الثالثة</h2>
+        <p class="exam-description">امتحان الكيمياء للسنة الثالثة مع إجابات مفصلة.</p>
+        <a class="download-btn" href="#" download>تحميل الامتحان</a>
+      </div>
+      <!-- يمكنك إضافة المزيد من العناصر حسب الحاجة -->
+    </div>
+  </div>
+
+  <footer>
+    <p>جميع الحقوق محفوظة &copy; 2025 - DzExams</p>
+  </footer>
+
+  <script>
+    // وظيفة بحث بسيطة لتصفية عناصر الامتحانات
+    document.getElementById('searchInput').addEventListener('input', function() {
+      const filter = this.value.toLowerCase();
+      const exams = document.querySelectorAll('.exam-item');
+      exams.forEach(function(exam) {
+        const title = exam.getAttribute('data-title').toLowerCase();
+        if (title.indexOf(filter) > -1) {
+          exam.style.display = '';
+        } else {
+          exam.style.display = 'none';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
